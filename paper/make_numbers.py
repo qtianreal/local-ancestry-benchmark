@@ -1268,6 +1268,16 @@ def main():
         add("drawsPubN", len(_pub))
         add("drawsRestRF", sum(1 for x in _rest if x == "rfmix"))
         add("drawsRestN", len(_rest))
+        add("drawsRestRM", sum(1 for x in _rest if x == "recombmix"))
+        add("drawsExtra", dw["n_partitions"] - 1)
+        # Recomb-Mix minus the better of RFMix and FLARE, per run: the first
+        # partition is the published one, the remainder are the replicates.
+        _marg = [[rm - max(rf, fl) for rm, rf, fl in zip(
+                      *(r["methods"][m]["values"]
+                        for m in ("recombmix", "rfmix", "flare")))]
+                 for r in dw["pairs"]]
+        add("drawsPubMargin", f"{_np.mean([v[0] for v in _marg]):+.3f}")
+        add("drawsRestMargin", f"{_np.mean([x for v in _marg for x in v[1:]]):+.3f}")
 
     # --- provenance: unrelated-sample panel size -----------------------------
     # data/kg.panel is the 1000 Genomes unrelated subset (one header line).

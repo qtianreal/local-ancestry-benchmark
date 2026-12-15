@@ -144,8 +144,17 @@ Then, in dependency order:
     python run_real.py --pops CHB,CHS   # and the other pairs
     python run_tracts.py && python run_dating.py
     python aggregate.py && python aggregate_external.py
+    python aggregate_draws.py           # partition replication, see below
     python make_figures.py
     python paper/make_numbers.py
+
+The partition replication repeats RFMix, FLARE and Recomb-Mix on four
+low-divergence pairs (CEU/TSI, FIN/GBR, CHB/JPT, FIN/TSI) over four further
+reference/donor partitions. The result suffix `_sN` is the partition seed, and
+files without one use the default seed, 4242:
+
+    python run_real_external.py --pops CEU,TSI --seed 1 --tag _s1    # and 2, 3, 4
+    python run_real_recombmix.py --pops CEU,TSI --seed 1 --tag _s1   # and 2, 3, 4
 
 Random seeds are fixed throughout; runs reproduce exactly on the same
 platform. Neural network training uses the Metal Performance Shaders backend,

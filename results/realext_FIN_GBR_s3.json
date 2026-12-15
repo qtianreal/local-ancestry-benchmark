@@ -1,0 +1,13 @@
+{
+  "pops": [
+    "FIN",
+    "GBR"
+  ],
+  "fst": 0.007445451874166397,
+  "n_sites": 45586,
+  "gen": 30,
+  "rfmix": 0.6984658804238143,
+  "rfmix_flipped": false,
+  "flare": 0.6913385551485105,
+  "flare_flipped": false
+}

@@ -1,0 +1,13 @@
+{
+  "pops": [
+    "CEU",
+    "TSI"
+  ],
+  "fst": 0.002688194882273261,
+  "n_sites": 43151,
+  "gen": 30,
+  "rfmix": 0.6368892088248245,
+  "rfmix_flipped": false,
+  "flare": 0.580338158443605,
+  "flare_flipped": false
+}
