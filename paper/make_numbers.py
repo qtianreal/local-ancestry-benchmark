@@ -487,8 +487,10 @@ def main():
         rel = [r["tracts"]["haplo"] / r["tracts"]["freq"] for r in lo]
         down = [x for x in rel if x < 1]
         add("ipTractLoImproved", len(down))
-        add("ipTractRelLo", f"{min(down):.2f}")
-        add("ipTractRelHi", f"{max(down):.2f}")
+        # Stated as a percentage reduction so it cannot be mistaken for the
+        # ratio itself, whose ideal value is 1.
+        add("ipTractCutLo", f"{100 * (1 - max(down)):.0f}")
+        add("ipTractCutHi", f"{100 * (1 - min(down)):.0f}")
 
     # --- haplotype-sharing comparison, simulated vs real ----------------------
     sh = load("sharing.json")
