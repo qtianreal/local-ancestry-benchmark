@@ -480,6 +480,9 @@ def main():
         near = min((r for r in lo if r is not worst),
                    key=lambda r: abs(r["fst"] - worst["fst"]))
         add("ipBestGainNeighbour", f"{near['acc']['delta']:+.3f}")
+        add("ipExceptionFst", fmt(worst["fst"], 4))
+        add("ipNeighbourPair", "/".join(near["pops"]))
+        add("ipNeighbourFst", fmt(near["fst"], 4))
         tr = [r["tracts"]["delta"] for r in ip]
         add("ipTractImproved", sum(1 for x in tr if x < 0))
         add("ipTractLo", f"{st.mean([r['tracts']['delta'] for r in lo]):+.1f}")
