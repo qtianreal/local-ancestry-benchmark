@@ -483,6 +483,12 @@ def main():
         tr = [r["tracts"]["delta"] for r in ip]
         add("ipTractImproved", sum(1 for x in tr if x < 0))
         add("ipTractLo", f"{st.mean([r['tracts']['delta'] for r in lo]):+.1f}")
+        # Relative change, as plotted in the haplotype figure (haplo / freq).
+        rel = [r["tracts"]["haplo"] / r["tracts"]["freq"] for r in lo]
+        down = [x for x in rel if x < 1]
+        add("ipTractLoImproved", len(down))
+        add("ipTractRelLo", f"{min(down):.2f}")
+        add("ipTractRelHi", f"{max(down):.2f}")
 
     # --- haplotype-sharing comparison, simulated vs real ----------------------
     sh = load("sharing.json")
