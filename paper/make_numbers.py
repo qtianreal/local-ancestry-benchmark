@@ -565,6 +565,8 @@ def main():
             both_pos += int(d > 0)
         if any(r["features"] == "dist" for r in rr):
             dist_pair = "/".join(rr[0]["pops"])
+            fq = {r["seed"]: r["acc"] for r in rr if r["features"] == "freq"}
+            add("ipDistDelta", f"{_st.mean(r['acc'] - fq[r['seed']] for r in rr if r['features'] == 'dist' and r['seed'] in fq):+.3f}")
     if both_d:
         add("ipBothDelta", f"{_st.mean(both_d):+.3f}")
         add("ipBothPos", both_pos)
