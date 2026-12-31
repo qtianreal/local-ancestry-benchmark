@@ -1290,6 +1290,12 @@ def main():
         _ratio = (dw["spread_within_method_mean"] / dw["gap_between_methods_mean"]
                   if dw["gap_between_methods_mean"] else float("nan"))
         add("drawsRatio", fmt(_ratio, 1))
+        # RFMix's range across partitions at the one pair where the Dilated CNN
+        # + haplotype leads (CEU/TSI), quoted beside that lead in the Results
+        _win = next((r for r in dw["pairs"] if r["pair"] == "CEU/TSI"), None)
+        if _win and "rfmix" in _win["methods"]:
+            add("drawsWinRFMin", fmt(_win["methods"]["rfmix"]["min"], 3))
+            add("drawsWinRFMax", fmt(_win["methods"]["rfmix"]["max"], 3))
         _sh = {"rfmix": "RF", "flare": "FL", "recombmix": "RM"}
         for i, r in enumerate(dw["pairs"][: len(WORDS)]):
             w = f"D{WORDS[i]}"
