@@ -693,6 +693,23 @@ def main():
     for n, v in ml.items():
         add(f"mlenAt{names[n]}", f"{v:+.3f}")
 
+    # the same contrast in the series whose donors were not held fixed across
+    # panel sizes (the default-donor runs at 40, 80 and 100 references)
+    for n, suf in ((40, "_ref40"), (80, ""), (100, "_ref100")):
+        v = []
+        for tag in ("TSI_PJL", "CHB_CDX"):
+            r = json.loads((RES / f"tuning/inputs_{tag}{suf}.json").read_text())
+            g = lambda m: _np.mean([q["acc"] for q in r if q["features"] == m])
+            v.append(g("hapmlen") - g("haplo"))
+        add(f"mlenAlt{names[n]}", f"{_np.mean(v):+.3f}")
+
+    # two values quoted beside single-run or 80-reference figures in the text
+    _ct = json.loads((RES / "tuning/inputs_CEU_TSI.json").read_text())
+    add("ceuTsiFreqFive", fmt(_np.mean([q["acc"] for q in _ct if q["features"] == "freq"]), 3))
+    _jm = json.loads((RES / "tuning/inputs_CHB_JPT_max.json").read_text())
+    _jg = lambda m: _np.mean([q["acc"] for q in _jm if q["features"] == m])
+    add("jptMaxGain", f"{_jg('haplo') - _jg('freq'):+.3f}")
+
     # single-feature comparison of contiguity against agreement rate
     sf = load("matchlen.json")
     if sf:
