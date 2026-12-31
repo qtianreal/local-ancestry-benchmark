@@ -1063,10 +1063,19 @@ def main():
         for key, name in (("0.70", "Seventy"), ("0.80", "Eighty"),
                           ("0.90", "Ninety"), ("0.95", "NinetyFive")):
             add(f"idFst{name}", fmt(ident["thresholds"][key]["fst"], 4))
-        _floor = next((q for q in ident["pairs"] if q["label"] == "CHB/CHS"), None)
-        if _floor:
-            add("idFloorObs", fmt(_floor["best"], 3))
-            add("idFloorPred", fmt(_floor["pred"], 3))
+        # leave-one-out prediction per real pair (errors follow the real pairs'
+        # order in the file): observed best plus the held-out error
+        _real = [q for q in ident["pairs"] if q["arm"] == "real"]
+        _loo = [dict(q, loo=q["best"] + e)
+                for q, e in zip(_real, ident["loo_index"]["errors"])]
+        _floor = min(_loo, key=lambda q: q["fst"])
+        add("idFloorPair", _floor["label"])
+        add("idFloorObs", fmt(_floor["best"], 3))
+        add("idFloorPred", fmt(_floor["loo"], 3))
+        _worst = max(_loo, key=lambda q: abs(q["loo"] - q["best"]))
+        add("idWorstPair", _worst["label"])
+        add("idWorstObs", fmt(_worst["best"], 3))
+        add("idWorstPred", fmt(_worst["loo"], 3))
         add("idMedianM", f'{ident["median_m"]:,.0f}'.replace(",", r"{,}"))
 
     # --- does the tract-span term survive a direct test? ---------------------
