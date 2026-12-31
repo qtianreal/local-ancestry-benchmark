@@ -1076,6 +1076,25 @@ def main():
         add("idWorstPair", _worst["label"])
         add("idWorstObs", fmt(_worst["best"], 3))
         add("idWorstPred", fmt(_worst["loo"], 3))
+        # how far the second-best of the seven methods is from the best, per
+        # real pair (same files and methods as run_identifiability.collect)
+        _gaps = []
+        for _f in sorted(glob.glob(str(RES / "real_*.json"))):
+            _d = json.loads(open(_f).read())
+            if "n_sites" not in _d or "fst" not in _d:
+                continue
+            _tag = "_".join(_d["pops"])
+            _acc = {k: _d[k] for k in ("naive_bayes", "hmm", "rfmix", "flare", "cnn")
+                    if k in _d}
+            _e = load(f"realext_{_tag}.json")
+            if _e:
+                _acc.update({k: _e[k] for k in ("rfmix", "flare") if k in _e})
+            for k in ("recombmix", "loter"):
+                _acc[k] = load(f"{k}_{_tag}.json")[k]
+            _top = sorted(_acc.values(), reverse=True)
+            _gaps.append(_top[0] - _top[1])
+        assert len(_gaps) == ident["n_real"]
+        add("idRunnerUpMax", fmt(max(_gaps), 3))
         add("idMedianM", f'{ident["median_m"]:,.0f}'.replace(",", r"{,}"))
 
     # --- does the tract-span term survive a direct test? ---------------------
