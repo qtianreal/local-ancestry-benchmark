@@ -621,6 +621,14 @@ def main():
                      ("recombmix", "RM"), ("loter", "LOT")):
             if pg[k]:
                 add(f"panelGain{s}", f"{_np.mean(pg[k]):+.3f}")
+        # 95% t-intervals for the two tools not in panelsize_summary.json,
+        # same construction as panelCI{Net,RF,FL} below
+        from scipy import stats as _stt
+        for k, s in (("recombmix", "RM"), ("loter", "LOT")):
+            v = _np.asarray(pg[k], float)
+            if len(v) > 1:
+                h = float(_stt.sem(v) * _stt.t.ppf(0.975, len(v) - 1))
+                add(f"panelCI{s}", f"[{v.mean() - h:+.3f}, {v.mean() + h:+.3f}]")
 
     # --- panel-size table, every cell generated -------------------------------
     # These were hard-coded literals in the manuscript until Recomb-Mix was
