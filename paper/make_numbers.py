@@ -767,6 +767,10 @@ def main():
         # Guard against the wording trap: several passages say "trails", which
         # is the complement of this count, not the count itself.
         add("maxTrails", len(mx) - beat)
+        _def = [_rel(m) - m["haplo"] for m in mx if m["rfmix"] is not None
+                and m["haplo"] <= _rel(m)]
+        add("maxTrailMean", fmt(_np.mean(_def)))
+        add("maxTrailWorst", fmt(max(_def)))
         add("maxBeatsFreq", beatf)
         best = max(mx, key=lambda m: m["haplo"] - m["freq"])
         add("maxBestPair", "/".join(best["pops"]))
