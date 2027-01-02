@@ -1033,7 +1033,7 @@ def main():
         by = {r["tag"]: r for r in iv}
         for tag, r in by.items():
             T = tag[0].upper() + tag[1:]
-            add(f"arch{T}D", "$" + f'{r["mean"]:+.3f}' + "$")
+            add(f"arch{T}D", f'{r["mean"]:+.3f}')
             add(f"arch{T}Pos", f"{r['positive']}/{r['n']}")
             add(f"arch{T}Pair", r["pair"])
         # Bound quoted for the arms the prose enumerates. Both simulation
